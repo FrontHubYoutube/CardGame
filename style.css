@@ -1,0 +1,124 @@
+:root {
+    --card-width: 100px;
+    --card-height: 150px;
+    --card-back: url(/assets/cardBack.png);
+    --card-translate: 15px;
+    --border-radius: 7px;
+    --gap: 40px;
+    --border: 1px dashed #ccc;
+    --btn-height: 30px;
+}
+body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: radial-gradient(rgb(63, 149, 63) ,black 130% );
+    overflow: hidden;
+}
+.container {
+    position: relative;
+    width: calc(var(--card-width) * 7 + 6 * var(--gap));
+    height: 100%;
+}
+.deck{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card-width);
+    height: var(--card-height);
+    background: var(--card-back);
+    background-size: contain;
+    background-repeat: no-repeat;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #f5f6f0;
+}
+.card{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card-width);
+    height: var(--card-height);
+    background: var(--card-back);
+    background-size: contain;
+    background-repeat: no-repeat;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.loader {
+    background: url(assets/loader.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    width: 50px;
+    height: 50px;
+    filter: brightness(0) invert(1);
+}
+.base {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(var(--card-width) * 4 + 3 * var(--gap));
+    height: var(--card-height);
+    display: flex;
+    justify-content: space-between;
+}
+.baseItem {
+    position: relative;
+    width: var(--card-width);
+    height: var(--card-height);
+    border-radius: var(--border-radius);
+    border: var(--border);
+}
+.columnContainer {
+    margin-top: calc(var(--card-height) * 1.2);
+    width: 100%;
+    height: var(--card-height);
+    display: flex;
+    justify-content: space-between;
+}
+.column {
+    position: relative;
+    width: var(--card-width);
+    height: var(--card-height);
+    border: var(--border);
+    border-radius: var(--border-radius);
+}
+.management {
+    position: absolute;
+    bottom: var(--btn-height);
+    left: 0;
+    width: 100%;
+    height: var(--btn-height);
+    display: flex;
+    justify-content: space-evenly;
+}
+.restart, .oneCard, .threeCard {
+    width: 230px;
+    height: 100%;
+    background: transparent;
+    font-size: 20px;
+    padding: 10px;
+    color: #ccc;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    transition: .5s ease;
+    cursor: pointer;
+    white-space: pre;
+}
+.restart:hover,
+.oneCard:hover,
+.threeCard:hover {
+    background: rgb(0, 47, 0);
+}
